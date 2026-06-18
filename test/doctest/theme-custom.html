@@ -1,5 +1,5 @@
 <!-- .theme-custom -->
-<link href="reveal.js/css/reset.css" rel="stylesheet"><link href="reveal.js/css/reveal.css" rel="stylesheet"><link href="reveal.js/css/theme/owasp.css" id="theme" rel="stylesheet"><link href="theme-custom.css" rel="stylesheet">
+<link href="reveal.js/dist/reset.css" rel="stylesheet"><link href="reveal.js/dist/reveal.css" rel="stylesheet"><link href="reveal.js/dist/theme/owasp.css" id="theme" rel="stylesheet"><link href="theme-custom.css" rel="stylesheet">
 <div class="slides">
   <section class="title" data-state="title">
     <h1>OWASP Theme</h1>
@@ -32,7 +32,9 @@
     </div>
   </section>
 </div>
-<script src="reveal.js/js/reveal.js"></script><script>
+<script src="reveal.js/dist/reveal.js"></script>
+<script src="reveal.js/dist/plugin/zoom.js"></script>
+<script src="reveal.js/dist/plugin/notes.js"></script><script>
   Array.prototype.slice.call(document.querySelectorAll('.slides section')).forEach(function(slide) {
     if (slide.getAttribute('data-background-color')) return;
     // user needs to explicitly say he wants CSS color to override otherwise we might break custom css or theme (#226)
@@ -44,9 +46,9 @@
     }
   });
 
-  // More info about config & dependencies:
-  // - https://github.com/hakimel/reveal.js#configuration
-  // - https://github.com/hakimel/reveal.js#dependencies
+  // More info about initialization & config:
+  //   - https://revealjs.com/initialization/
+  //   - https://revealjs.com/config/
   Reveal.initialize({
     // Display presentation control arrows
     controls: false,
@@ -83,7 +85,7 @@
     loop: false,
     // Change the presentation direction to be RTL
     rtl: false,
-    // See https://github.com/hakimel/reveal.js/#navigation-mode
+    // See https://revealjs.com/vertical-slides/#navigation-mode
     navigationMode: 'default',
     // Randomizes the order of slides each time the presentation loads
     shuffle: false,
@@ -118,7 +120,7 @@
     // Stop auto-sliding after user input
     autoSlideStoppable: true,
     // Use this method for navigation when auto-sliding
-    autoSlideMethod: Reveal.navigateNext,
+    autoSlideMethod: Reveal.next,
     // Specify the average time in seconds that you think you will spend
     // presenting each slide. This is used to show a pacing timer in the
     // speaker view
@@ -189,10 +191,10 @@
     // For slides that do not fit on a page, max number of pages
     pdfMaxPagesPerSlide: 1,
 
-    // Optional libraries used to extend on reveal.js
-    dependencies: [
-        { src: 'reveal.js/plugin/zoom-js/zoom.js', async: true },
-        { src: 'reveal.js/plugin/notes/notes.js', async: true }
+    // Plugins used to extend reveal.js
+    plugins: [
+        RevealZoom,
+        RevealNotes
     ],
 
 
