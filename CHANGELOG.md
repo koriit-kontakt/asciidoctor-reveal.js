@@ -5,6 +5,18 @@ For a detailed view of what has changed, refer to the [commit history](https://g
 
 ## master (unreleased)
 
+### Upgrade considerations
+
+  * Upgraded from reveal.js 3.9.2 to 6.0.1. This is a major version bump with breaking changes.
+  * File paths changed: CSS is now under `dist/` (e.g., `dist/reveal.css`, `dist/reset.css`, `dist/theme/<name>.css`) and the main JS is `dist/reveal.js`.
+  * Plugin loading migrated from the legacy `dependencies` array to the new `plugins` array. Built-in plugins (zoom, notes, markdown) are now loaded as separate `<script>` tags and referenced by their global names (`RevealZoom`, `RevealNotes`, etc.).
+  * Removed config options no longer supported by reveal.js 6: `autoSlideMethod`, `defaultTiming`, `totalTime`, `minimumTimePerSlide`, `hideAddressBar`.
+  * Custom plugins (via `:revealjs_plugins:` attribute) must now use reveal.js 4+ plugin format (global variable names instead of `{ src, async }` dependency objects).
+
+### Enhancements
+
+  * Updated reveal.js dependency from 3.9.2 to 6.0.1
+
 
 ## 4.1.0 (2020-12-19)
 
