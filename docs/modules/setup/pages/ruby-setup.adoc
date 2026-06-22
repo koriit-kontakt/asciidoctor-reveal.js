@@ -55,7 +55,7 @@ See examples on the xref:converter:features.adoc[Features page] to get started.
 . Generate HTML presentation from the AsciiDoc source
 
   $ bundle exec asciidoctor-revealjs \
-    -a revealjsdir=https://cdn.jsdelivr.net/npm/reveal.js@3.9.2 CONTENT_FILE.adoc
+    -a revealjsdir=https://cdn.jsdelivr.net/npm/reveal.js@6.0.1 CONTENT_FILE.adoc
 
 . If you did the optional step of having a local reveal.js clone you can
 convert AsciiDoc source with

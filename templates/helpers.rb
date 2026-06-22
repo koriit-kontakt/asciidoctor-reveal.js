@@ -191,18 +191,25 @@ module Slim::Helpers
     end
   end
 
-  def revealjs_dependencies(document, node, revealjsdir)
-    dependencies = []
-    dependencies << "{ src: '#{revealjsdir}/plugin/zoom-js/zoom.js', async: true }" unless (node.attr? 'revealjs_plugin_zoom', 'disabled')
-    dependencies << "{ src: '#{revealjsdir}/plugin/notes/notes.js', async: true }" unless (node.attr? 'revealjs_plugin_notes', 'disabled')
-    dependencies << "{ src: '#{revealjsdir}/plugin/markdown/marked.js', async: true }" if (node.attr? 'revealjs_plugin_marked', 'enabled')
-    dependencies << "{ src: '#{revealjsdir}/plugin/markdown/markdown.js', async: true }" if (node.attr? 'revealjs_plugin_markdown', 'enabled')
+  def revealjs_plugin_scripts(document, node, revealjsdir)
+    scripts = []
+    scripts << %(<script src="#{revealjsdir}/dist/plugin/zoom.js"></script>) unless (node.attr? 'revealjs_plugin_zoom', 'disabled')
+    scripts << %(<script src="#{revealjsdir}/dist/plugin/notes.js"></script>) unless (node.attr? 'revealjs_plugin_notes', 'disabled')
+    scripts << %(<script src="#{revealjsdir}/dist/plugin/markdown.js"></script>) if (node.attr? 'revealjs_plugin_markdown', 'enabled')
+    scripts.join("\n    ")
+  end
+
+  def revealjs_plugins(document, node, revealjsdir)
+    plugins = []
+    plugins << 'RevealZoom' unless (node.attr? 'revealjs_plugin_zoom', 'disabled')
+    plugins << 'RevealNotes' unless (node.attr? 'revealjs_plugin_notes', 'disabled')
+    plugins << 'RevealMarkdown' if (node.attr? 'revealjs_plugin_markdown', 'enabled')
     if (node.attr? 'revealjs_plugins') &&
         !(revealjs_plugins_file = (node.attr 'revealjs_plugins', '').strip).empty? &&
         !(revealjs_plugins_content = (File.read revealjs_plugins_file).strip).empty?
-      dependencies << revealjs_plugins_content
+      plugins << revealjs_plugins_content
     end
-    dependencies.join(",\n      ")
+    plugins.join(",\n      ")
   end
 
 
